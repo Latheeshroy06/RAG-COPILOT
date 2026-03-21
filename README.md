@@ -23,7 +23,7 @@ streamlit run app.py
 
 ```
 
-### Project Structure
+#### Project Structure
 ```
 RAG_PROJECT/
 ├── ingestion/      # Document loading & chunking
