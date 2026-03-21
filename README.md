@@ -20,9 +20,10 @@ An AI-powered document search and knowledge retrieval chatbot built with RAG pip
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
+
 ```
 
-## Project Structure
+### Project Structure
 ```
 RAG_PROJECT/
 ├── ingestion/      # Document loading & chunking
