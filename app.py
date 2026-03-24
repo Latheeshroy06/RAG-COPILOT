@@ -17,81 +17,98 @@ st.markdown("""
 <style>
     /* Main background */
     .stApp {
-        background-color: #ffffff;
+        background-color: #1a1a1a;
         font-family: 'Segoe UI', sans-serif;
     }
 
     /* Sidebar */
     [data-testid="stSidebar"] {
-        background-color: #f7f6f3;
-        border-right: 1px solid #e0e0e0;
+        background-color: #111111;
+        border-right: 1px solid #333;
     }
 
-    /* Title */
-    .main-title {
-        font-size: 2.2em;
-        font-weight: 700;
-        color: #1a1a1a;
-        margin-bottom: 0;
+    /* All text */
+    p, span, label, div {
+        color: #ececec !important;
     }
 
-    .sub-title {
-        font-size: 1em;
-        color: #888;
-        margin-top: 0;
-        margin-bottom: 2em;
+    h1, h2, h3 {
+        color: #ffffff !important;
     }
 
-    /* Chat messages */
+    /* Chat messages - user */
     [data-testid="stChatMessage"] {
-        background-color: #f7f6f3;
+        background-color: #2a2a2a;
         border-radius: 12px;
-        padding: 12px;
+        border: 1px solid #333;
         margin-bottom: 8px;
-        border: 1px solid #ebebeb;
     }
 
     /* Input box */
-    [data-testid="stChatInput"] {
-        border-radius: 12px;
-        border: 1px solid #e0e0e0;
-        background-color: #f7f6f3;
+    [data-testid="stChatInput"] textarea {
+        background-color: #2a2a2a !important;
+        color: white !important;
+        border: 1px solid #444 !important;
+        border-radius: 12px !important;
+    }
+
+    /* File uploader */
+    [data-testid="stFileUploader"] {
+        background-color: #2a2a2a;
+        border-radius: 8px;
+        border: 1px dashed #555;
+        padding: 1em;
     }
 
     /* Buttons */
     .stButton > button {
-        background-color: #2F80ED;
+        background-color: #6C63FF;
         color: white;
         border-radius: 8px;
         border: none;
         padding: 0.5em 1.5em;
         font-weight: 600;
         width: 100%;
+        margin-top: 0.5em;
     }
 
     .stButton > button:hover {
-        background-color: #1a6fd4;
+        background-color: #5a52e0;
+        color: white;
+    }
+
+    /* Source tags */
+    code {
+        background-color: #2a2a2a !important;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 0.85em;
+        color: #6C63FF !important;
     }
 
     /* Divider */
     hr {
         border: none;
-        border-top: 1px solid #ebebeb;
+        border-top: 1px solid #333;
         margin: 1em 0;
     }
 
-    /* Source tags */
-    code {
-        background-color: #f0f0f0;
-        padding: 2px 8px;
-        border-radius: 4px;
-        font-size: 0.85em;
-        color: #2F80ED;
+    /* Success message */
+    .stSuccess {
+        background-color: #1a3a1a !important;
+        color: #4caf50 !important;
+        border-radius: 8px;
+    }
+
+    /* Spinner */
+    .stSpinner {
+        color: #6C63FF !important;
     }
 
     /* Hide streamlit branding */
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
+    header {visibility: hidden;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -100,8 +117,8 @@ col1, col2 = st.columns([1, 8])
 with col1:
     st.markdown("## 🧠")
 with col2:
-    st.markdown('<p class="main-title">RAG Copilot</p>', unsafe_allow_html=True)
-    st.markdown('<p class="sub-title">Ask questions from your uploaded documents</p>', unsafe_allow_html=True)
+    st.markdown("# RAG Copilot")
+    st.markdown("##### Ask questions from your uploaded documents")
 
 st.divider()
 
@@ -118,7 +135,7 @@ with st.sidebar:
     )
 
     if uploaded_files:
-        st.markdown(f"**{len(uploaded_files)} file(s) selected**")
+        st.markdown(f"**{len(uploaded_files)} file(s) selected:**")
         for f in uploaded_files:
             st.markdown(f"📄 `{f.name}`")
 
@@ -141,8 +158,7 @@ with st.sidebar:
     st.markdown("- Follow up for more details")
 
     st.markdown("---")
-    st.markdown("### 🗑️ Clear Chat")
-    if st.button("Clear Conversation"):
+    if st.button("🗑️ Clear Conversation"):
         st.session_state.messages = []
         st.rerun()
 
@@ -153,10 +169,14 @@ if "messages" not in st.session_state:
 # Welcome message
 if len(st.session_state.messages) == 0:
     st.markdown("""
-    <div style="text-align:center; padding: 3em; color: #aaa;">
-        <div style="font-size:3em;">🧠</div>
-        <p style="font-size:1.2em; font-weight:600; color:#555;">Welcome to RAG Copilot</p>
-        <p>Upload your documents and start asking questions!</p>
+    <div style="text-align:center; padding: 4em; color: #555;">
+        <div style="font-size:4em;">🧠</div>
+        <p style="font-size:1.4em; font-weight:700; color:#888;">
+            Welcome to RAG Copilot
+        </p>
+        <p style="color:#555;">
+            Upload your documents on the left and start asking questions!
+        </p>
     </div>
     """, unsafe_allow_html=True)
 
